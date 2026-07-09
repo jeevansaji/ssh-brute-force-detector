@@ -1,0 +1,2 @@
+# SSH Brute Force Detector requires only the Python 3 Standard Library.
+# No external pip dependencies are needed!

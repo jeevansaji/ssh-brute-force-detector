@@ -1,0 +1,10 @@
+{
+  "LOG_FILE_PATH": "/var/log/auth.log",
+  "FAIL_LIMIT": 3,
+  "FAIL_WINDOW": 300,
+  "BAN_DURATION": 86400,
+  "SLACK_WEBHOOK_URL": "",
+  "DB_PATH": "/app/data/auth_monitor.db",
+  "IPTABLES_ENABLED": true,
+  "IPTABLES_CHAIN": "SSH_BLOCKLIST"
+}

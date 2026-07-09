@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  detector:
+    build: .
+    container_name: ssh-brute-force-detector
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+    volumes:
+      # Persist SQLite database
+      - ./data:/app/data
+      # Mount host log directory (read-only for security)
+      - /var/log:/var/log:ro
+    environment:
+      # --- System Configuration ---
+      # Path to the SSH authentication log.
+      # For Production (Ubuntu/Debian): /var/log/auth.log
+      # For Production (CentOS/RHEL): /var/log/secure
+      # For Local Testing: Change to /app/logs/auth.log and set ENABLE_MOCK_LOGS=true
+      - LOG_FILE_PATH=/var/log/auth.log
+      
+      # --- Detection Parameters ---
+      - FAIL_LIMIT=3
+      - FAIL_WINDOW=300       # 5 minutes in seconds
+      - BAN_DURATION=86400     # 24 hours in seconds (0 for permanent)
+      
+      # --- Action Options ---
+      - IPTABLES_ENABLED=true
+      - IPTABLES_CHAIN=SSH_BLOCKLIST
+      
+      # --- Integrations ---
+      # Put your Slack Webhook URL here to enable real-time alerts
+      - SLACK_WEBHOOK_URL=
+      
+      # --- Testing Mode ---
+      # Set to 'true' to enable the mock log generator for local verification
+      - ENABLE_MOCK_LOGS=false
